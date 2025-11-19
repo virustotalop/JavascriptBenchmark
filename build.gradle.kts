@@ -1,0 +1,26 @@
+plugins {
+    id("java")
+}
+
+group = "com.gmail.virustotalop"
+version = "1.0-SNAPSHOT"
+
+repositories {
+    mavenCentral()
+}
+
+val javetVersion = "5.0.1"
+
+dependencies {
+    testImplementation(platform("org.junit:junit-bom:5.10.0"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    //Javet
+    implementation("com.caoccao.javet:javet:$javetVersion")
+    implementation("com.caoccao.javet:javet-v8-windows-x86_64:$javetVersion")
+    //Nashorn
+    implementation("org.openjdk.nashorn:nashorn-core:15.7")
+}
+
+tasks.test {
+    useJUnitPlatform()
+}
