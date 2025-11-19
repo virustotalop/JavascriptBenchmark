@@ -7,12 +7,12 @@ import com.caoccao.javet.values.reference.V8Script;
 
 public class JavetRunner extends AbstractRunner {
 
-    private final V8Runtime runtime = V8Host.getV8Instance().createV8Runtime();
     private final V8Script executor;
 
     public JavetRunner(String script) throws JavetException {
         super(script);
-        this.executor = this.runtime.getExecutor(this.script).compileV8Script();
+        V8Runtime runtime = V8Host.getV8Instance().createV8Runtime();
+        this.executor = runtime.getExecutor(this.script).compileV8Script();
     }
 
     @Override
