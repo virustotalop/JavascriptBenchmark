@@ -1,5 +1,7 @@
 plugins {
     id("java")
+    id("application")
+    id("com.gradleup.shadow") version "9.1.0"
 }
 
 group = "com.gmail.virustotalop"
@@ -21,6 +23,13 @@ dependencies {
     implementation("org.openjdk.nashorn:nashorn-core:15.7")
 }
 
-tasks.test {
-    useJUnitPlatform()
+tasks {
+
+    application {
+        mainClass.set("com.gmail.virustotalop.benchmark.Main")
+    }
+
+    shadowJar {
+        archiveClassifier.set("")
+    }
 }
