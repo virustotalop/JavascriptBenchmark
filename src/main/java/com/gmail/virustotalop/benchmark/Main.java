@@ -3,6 +3,7 @@ package com.gmail.virustotalop.benchmark;
 import com.gmail.virustotalop.benchmark.runner.AbstractRunner;
 import com.gmail.virustotalop.benchmark.runner.JavetRunner;
 import com.gmail.virustotalop.benchmark.runner.NashornRunner;
+import com.gmail.virustotalop.benchmark.runner.RhinoRunner;
 
 import java.util.List;
 
@@ -13,6 +14,7 @@ public class Main {
         try {
             List<AbstractRunner> runners = List.of(
                     new NashornRunner(script),
+                    new RhinoRunner(script),
                     new JavetRunner(script)
             );
             for (AbstractRunner runner : runners) {
