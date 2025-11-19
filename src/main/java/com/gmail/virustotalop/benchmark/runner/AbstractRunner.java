@@ -10,7 +10,7 @@ public abstract class AbstractRunner {
 
     public final long run(int iterations) throws Exception {
         //Warmup
-        for (int i = 0; i < 10_000; i++) {
+        for (int i = 0; i < iterations * 2; i++) {
             this.runOnce();
         }
         long start = System.currentTimeMillis();
