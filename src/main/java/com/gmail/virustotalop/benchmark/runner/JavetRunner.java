@@ -20,6 +20,6 @@ public class JavetRunner extends AbstractRunner {
 
     @Override
     public void runOnce() throws JavetException {
-        this.executor.execute();
+        this.executor.execute(false);
     }
 }
